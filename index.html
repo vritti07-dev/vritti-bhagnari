@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vritti Bhagnari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdf0f3;--pink:#f2c4ce;--deep:#e8a0b0;--ink:#111;--muted:#666}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Jost,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    nav{position:fixed;z-index:10;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(253,240,243,.92);border-bottom:1px solid rgba(17,17,17,.08);backdrop-filter:blur(12px)}
+    nav a{text-decoration:none;color:var(--ink)}
+    .logo{font-family:"Playfair Display",serif;font-size:21px;font-weight:700}
+    nav ul{display:flex;gap:28px;list-style:none}
+    nav li a{font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+    section{padding:90px 5vw}
+    .wrap{max-width:1100px;margin:auto}
+    .hero{min-height:100vh;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px;padding-top:130px}
+    .eyebrow{color:#b86c80;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;margin-bottom:15px}
+    h1,h2,h3{font-family:"Playfair Display",serif}
+    h1{font-size:clamp(52px,8vw,84px);line-height:.98}
+    h1 em,h2 em{color:var(--deep)}
+    .role{font-family:"Playfair Display",serif;font-size:21px;font-style:italic;color:#555;margin:18px 0}
+    .lead{max-width:580px;color:#555}
+    .stats{display:flex;gap:42px;margin:28px 0}
+    .stat strong{display:block;font-family:"Playfair Display",serif;font-size:32px}
+    .stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#777}
+    .buttons{display:flex;gap:12px}
+    .btn{display:inline-block;padding:12px 22px;border:1px solid #ddd;text-decoration:none;color:var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+    .btn.primary{background:var(--ink);color:white}
+    .card{background:#1a1014;color:white;padding:48px;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:22px 22px 0 var(--pink)}
+    .card small{text-transform:uppercase;letter-spacing:.15em;color:var(--deep)}
+    .card h3{font-size:38px;line-height:1.1;margin:20px 0 8px}
+    .card p{font-family:"Playfair Display",serif;font-style:italic;color:#bbb}
+    h2{font-size:48px;line-height:1.1}
+    .sub{color:#666;margin:10px 0 38px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .hl{border-top:1px solid #ddd;padding:18px 0}
+    .hl strong{display:block;margin-bottom:4px}
+    .hl span{color:#666;font-size:14px}
+    .dark{background:#1a1014;color:white}
+    .dark h2 em,.dark .eyebrow{color:var(--pink)}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.08)}
+    .project{background:#1a1014;padding:34px}
+    .project:hover{background:#25181d}
+    .num{color:var(--deep);font-family:"Playfair Display",serif;margin-bottom:14px}
+    .project h3{font-size:24px}
+    .org{color:var(--pink);text-transform:uppercase;font-size:11px;letter-spacing:.1em;margin:6px 0 14px}
+    .project p{color:#aaa;font-size:14px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+    .tags span{border:1px solid #444;padding:5px 9px;font-size:10px;color:#aaa}
+    .links{margin-top:14px}
+    .links a{color:var(--pink);font-size:11px;text-transform:uppercase;text-decoration:none;margin-right:12px}
+    .awards{background:#fae8ed}
+    .award-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#eac7d0}
+    .award{background:#fae8ed;padding:24px}
+    .award h3{font-size:17px}
+    .award p{color:#777;font-size:13px;margin-top:5px}
+    .roles{border-top:1px solid #ddd}
+    .role-row{display:grid;grid-template-columns:120px 1fr auto;gap:24px;border-bottom:1px solid #ddd;padding:22px 0}
+    .role-row h3{font-size:20px}
+    .role-row p{font-size:14px;color:#666}
+    .badge{height:max-content;padding:5px 10px;border:1px solid #e8b0be;color:#b86c80;font-size:10px;text-transform:uppercase}
+    .research{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+    .research-box{background:#1a1014;color:white;padding:35px}
+    .research-box h3{font-style:italic;color:var(--pink);margin:18px 0}
+    .research-stat{border-top:1px solid #44363a;margin-top:16px;padding-top:16px;display:flex;justify-content:space-between;align-items:center}
+    .research-stat strong{font-family:"Playfair Display",serif;font-size:36px;color:var(--pink)}
+    .research-stat span{font-size:12px;color:#aaa;text-align:right}
+    .contact{text-align:center;background:#1a1014;color:white}
+    .contact .eyebrow{color:var(--pink)}
+    .contact h2{color:white}
+    .contact .sub{color:#aaa}
+    .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+    .contact-links a{border:1px solid #444;padding:10px 16px;color:#ddd;text-decoration:none;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    footer{display:flex;justify-content:space-between;padding:20px 5vw;background:#1a1014;color:#777;border-top:1px solid #2b2426;font-size:12px}
+    @media(max-width:800px){nav ul{display:none}.hero,.grid2,.research{grid-template-columns:1fr}.hero{padding-top:110px}.card{display:none}.stats{gap:18px}.award-grid,.cards{grid-template-columns:1fr}.role-row{grid-template-columns:1fr}.badge{display:none}section{padding:65px 5vw}h2{font-size:38px}}
+  </style>
+</head>
+<body>
+<nav><a class="logo" href="#">Vritti Bhagnari</a><ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#awards">Awards</a></li><li><a href="#research">Research</a></li><li><a href="#contact">Connect</a></li></ul></nav>
+
+<section class="hero">
+  <div><div class="eyebrow">Dubai, UAE · RIT Dubai</div><h1>I'm <em>Vritti</em><br>Bhagnari.</h1><p class="role">Founder of Girls Lead Forward and former Girl Up President.</p><p class="lead">I study Global Business Management and have started a podcast, led a school Girl Up club, interned in business development and researched why young people become social entrepreneurs.</p>
+  <div class="stats"><div class="stat"><strong>80K+</strong><span>Podcast impressions</span></div><div class="stat"><strong>120</strong><span>Club members</span></div><div class="stat"><strong>100+</strong><span>Volunteers</span></div></div>
+  <div class="buttons"><a class="btn primary" href="#experience">View My Work</a><a class="btn" href="https://www.linkedin.com/in/vritti-b-99632b244/" target="_blank">LinkedIn ↗</a></div></div>
+  <div class="card"><small>Dubai · UAE</small><h3>Vritti<br>Bhagnari</h3><p>Business · Marketing · Development</p></div>
+</section>
+
+<section id="about"><div class="wrap grid2"><div><div class="eyebrow">About me</div><h2>Three things you'll <em>get from me.</em></h2></div><div><div class="hl"><strong>I start with the customer</strong><span>I check what people want before suggesting anything. I surveyed Gen Z consumers for Beats by Dre and tested titles and thumbnails to grow Girls Lead Forward channel views 110%.</span></div><div class="hl"><strong>I take ownership of the business</strong><span>I take ideas beyond my assigned task, from referral and product proposals to senior management at Enduro.</span></div><div class="hl"><strong>I bring people together across cultures</strong><span>I grew Girl Up to 120 members, managed 100+ volunteers and built a sustainability curriculum for schools in India.</span></div></div></div></section>
+
+<section class="dark" id="experience"><div class="wrap"><div class="eyebrow">Experience</div><h2>What I've <em>worked on.</em></h2><p class="sub" style="color:#999">Projects, internships, fellowships and teams.</p><div class="cards">
+  <article class="project"><div class="num">01</div><h3>Girls Lead Forward</h3><div class="org">Founder & Podcast Host · 2023–2026</div><p>Founded a women's leadership and entrepreneurship platform and hosted The Changemakers Podcast, reaching 80,000+ impressions in its first month. Grew social reach to 20,000 people and channel views 110% through title and thumbnail testing.</p><div class="tags"><span>Podcast Production</span><span>Team Management</span><span>Storytelling</span><span>Brand Building</span></div><div class="links"><a href="https://ae.linkedin.com/company/girlsleadforward1" target="_blank">LinkedIn ↗</a><a href="https://open.spotify.com/episode/0N4hHm1Q15rVYyl29qPXLz" target="_blank">Podcast ↗</a></div></article>
+  <article class="project"><div class="num">02</div><h3>Mercedes-Benz BeVisioneers Fellowship</h3><div class="org">Fellow & Eco Envoy · May 2024–2025</div><p>One of the youngest global participants. Founded RenewRise, a sustainability-entrepreneurship curriculum piloted in India, presented it to senior Mercedes-Benz management and attended the fully funded Bangalore summit.</p><div class="tags"><span>Climate Education</span><span>Curriculum Design</span><span>Global Fellowship</span></div><div class="links"><a href="https://bevisioneers.world/profile/vritti-bhagnari/" target="_blank">Profile ↗</a><a href="https://canva.link/s7ru75vq4qsfd75" target="_blank">RenewRise Pitch ↗</a></div></article>
+  <article class="project"><div class="num">03</div><h3>Girl Up Diyafah</h3><div class="org">Chapter President · May 2025–June 2026</div><p>Grew membership to 120, the largest in school history. Hosted the InspireHer Girl Up Summit for 70+ participants and led International Day of the Girl initiatives reaching approximately 1,000 students.</p><div class="tags"><span>Event Management</span><span>Community Growth</span><span>Women's Leadership</span></div><div class="links"><a href="https://pizafood.my.canva.site/girl-up/page-2" target="_blank">Girl Up Website ↗</a></div></article>
+  <article class="project"><div class="num">04</div><h3>DeTour</h3><div class="org">Head of Business Development · 2023–2025</div><p>Managed 100+ volunteers, led event planning, secured sponsorships and organised community awareness initiatives, including an art and music showcase for students with special needs.</p><div class="tags"><span>Social Impact</span><span>Volunteer Management</span><span>Sponsorship</span></div></article>
+  <article class="project"><div class="num">05</div><h3>EnduroSupply</h3><div class="org">Business Development Intern · Summers 2024 & 2025</div><p>Created cross-marketing and referral proposals for senior management, proposed a new product prototype and suggested UI/UX improvements for Trisouq using Figma.</p><div class="tags"><span>Business Development</span><span>Digital Marketing</span><span>UI/UX · Figma</span></div></article>
+  <article class="project"><div class="num">06</div><h3>Lumiere Research Scholars</h3><div class="org">Social Science Scholar · 100% Scholarship</div><p>Interviewed 25+ Indian social entrepreneurs, coded qualitative responses and identified patterns in motivation and impact with a UCL PhD candidate mentor.</p><div class="tags"><span>Qualitative Research</span><span>Social Science</span><span>Data Coding</span></div></article>
+  <article class="project"><div class="num">07</div><h3>Beats by Dre</h3><div class="org">Data Analytics Extern · 2026</div><p>Designed a Gen Z consumer survey and analysed responses for trends in behaviour and audio preferences.</p></article>
+  <article class="project"><div class="num">08</div><h3>Harvard Student Agencies</h3><div class="org">The Academies · Summer 2023</div><p>Researched the market and competitors for a sustainable home automation app. The pitch won first place in the business plan competition.</p></article>
+</div></div></section>
+
+<section class="awards" id="awards"><div class="wrap"><div class="eyebrow">Awards & Scholarships</div><h2>Awards and <em>scholarships.</em></h2><p class="sub">From business, law, sustainability and leadership.</p><div class="award-grid">
+<div class="award"><h3>High Merit Scholarship — Oxford IQ Academy Essay Competition</h3><p>Law Category · 2025</p></div><div class="award"><h3>Full Scholarship — Yale Entrepreneurial Society Fellowship</h3><p>2025</p></div><div class="award"><h3>Merit Scholarship — Immerse Education Global Futures Challenge</h3><p>Sustainability Category · 2025</p></div><div class="award"><h3>Winner — Al Diyafah Interschool Psychology Conference</h3><p>2025 · Host of 2026 conference</p></div><div class="award"><h3>Winner — Apple International School Business Competition</h3><p>Co-Team Leader · 2024</p></div><div class="award"><h3>Top 10 — Curtin University Business Cup Challenge</h3><p>Team Leader · 2024</p></div><div class="award"><h3>Merit Scholarship — Immerse Education Business Essay</h3><p>2024</p></div><div class="award"><h3>Merit Scholarship — Oxford IQ Academy Business Essay</h3><p>2024</p></div><div class="award"><h3>Best Delegate — Manipal MUN Conference</h3><p>National Award · 2023</p></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="eyebrow">Additional Roles</div><h2>Earlier <em>roles.</em></h2><p class="sub">Where I first got used to organising people.</p><div class="roles">
+<div class="role-row"><span>2023</span><div><h3>MUN Committee Vice President & Deputy Secretary General</h3><p>JSS Private School, Dubai — helped organise the school's first MUN and coordinated 15+ national and international opportunities across 1,000 students.</p></div><div class="badge">Leadership</div></div>
+<div class="role-row"><span>2022–23</span><div><h3>House Prefect</h3><p>JSS Private School, Dubai — led 600+ students and organised a beach plastic collection drive collecting 120+ bags of non-biodegradable materials.</p></div><div class="badge">Prefect</div></div>
+<div class="role-row"><span>2021–22</span><div><h3>Media Ambassador & School Magazine Writer</h3><p>JSS Private School, Dubai — served on the event photography team and wrote for the school magazine for four academic years.</p></div><div class="badge">Media</div></div>
+</div></div></section>
+
+<section id="research"><div class="wrap research"><div><div class="eyebrow">Research</div><h2>Why young people<br><em>start things.</em></h2><p class="sub">I conducted qualitative research on the psychological motivations of young Indian social entrepreneurs, interviewing 25+ entrepreneurs and coding patterns in motivation and impact with a UCL PhD candidate mentor.</p></div><div class="research-box"><small>RESEARCH PROJECT · 2024</small><h3>"Psychological Motivations of Young Indian Social Entrepreneurs"</h3><p>Lumiere Research Scholars Program</p><div class="research-stat"><strong>25+</strong><span>Entrepreneurs interviewed across India</span></div><div class="research-stat"><strong>100%</strong><span>Full scholarship recipient</span></div></div></div></section>
+
+<section class="contact" id="contact"><div class="eyebrow">Connect</div><h2>Get in <em>touch.</em></h2><p class="sub">Happy to talk about internships, projects or anything above.</p><div class="contact-links"><a href="https://www.linkedin.com/in/vritti-b-99632b244/" target="_blank" style="background:#e8a0b0;color:#111;border-color:#e8a0b0">LinkedIn ↗</a><a href="mailto:vrittipavanbhagnari@gmail.com">Email</a><a href="https://ae.linkedin.com/company/girlsleadforward1" target="_blank">Girls Lead Forward ↗</a><a href="https://open.spotify.com/episode/0N4hHm1Q15rVYyl29qPXLz" target="_blank">Changemakers Podcast ↗</a></div></section>
+<footer><span>Vritti Bhagnari</span><span>© 2026 · Dubai, UAE</span></footer>
+</body>
+</html>
